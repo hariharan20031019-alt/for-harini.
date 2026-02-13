@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For Harini 💜</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #6a0dad, #b19cd9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background: white;
+            color: #6a0dad;
+        }
+
+        #noBtn {
+            background: black;
+            color: white;
+            position: relative; /* important */
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>
+        Harini 💜<br>
+        Will You Be My Valentine, Baby? 😘
+    </h1>
+
+    <div class="button-container">
+        <button id="yesBtn" onclick="goToLove()">Yes 💖</button>
+        <button id="noBtn">No 😅</button>
+    </div>
+
+<script>
+
+    const noBtn = document.getElementById("noBtn");
+    const container = document.querySelector(".button-container");
+
+    function moveButton() {
+
+        // Change position to absolute after first hover
+        noBtn.style.position = "absolute";
+
+        const buttonWidth = noBtn.offsetWidth;
+        const buttonHeight = noBtn.offsetHeight;
+
+        const maxX = window.innerWidth - buttonWidth;
+        const maxY = window.innerHeight - buttonHeight;
+
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    }
+
+    // Move only when hovering
+    noBtn.addEventListener("mouseover", moveButton);
+
+    function goToLove() {
+        window.location.href = "love.html";
+    }
+
+</script>
+
+</body>
+</html>
